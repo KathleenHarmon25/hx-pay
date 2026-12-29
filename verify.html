@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>verify</title></head>
+<body style="font-family:monospace;white-space:pre-wrap;margin:20px">
+<div id="out">waiting...</div>
+<script>
+(async function(){
+  var out=document.getElementById('out');
+  try{
+    var m=location.hash.match(/t=([^&]+)/);
+    if(!m){ out.textContent='no token'; return; }
+    var tok=decodeURIComponent(m[1]);
+    out.textContent='token_len='+tok.length+'\nposting...';
+    var r=await fetch('https://flex.hexabet29.co/user/get',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/x-www-form-urlencoded'},body:''});
+    var t=await r.text();
+    out.textContent='STATUS '+r.status+'\n'+t;
+    document.title='V '+r.status;
+  }catch(e){ out.textContent='ERR '+e; document.title='ERR'; }
+})();
+</script>
+</body></html>
