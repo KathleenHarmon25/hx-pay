@@ -1,0 +1,2 @@
+# hx-pay
+static assets
